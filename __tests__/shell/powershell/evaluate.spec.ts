@@ -3,6 +3,7 @@ import { evaluate } from '@shell/powershell/evaluate.js'
 import { FailedError, KilledError } from '@src/errors.js'
 import { getErrorPromise } from 'return-style'
 import { AbortController, AbortError } from 'extra-abort'
+import { setTimeout } from 'extra-timers'
 
 describe.each([
   ['interactive: false', false]
@@ -91,7 +92,7 @@ describe.each([
     test('signal is aborted', async () => {
       const controller = new AbortController()
 
-      setTimeout(() => controller.abort(), 1000)
+      setTimeout(1000, () => controller.abort())
       const err = await getErrorPromise(
         evaluate(
           `
