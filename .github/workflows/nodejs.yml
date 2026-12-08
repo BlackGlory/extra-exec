@@ -25,9 +25,9 @@ jobs:
         rm packages-microsoft-prod.deb
         sudo apt-get update
         sudo apt-get install -y powershell
-    - run: npm install -g yarn
-    - run: yarn install
-    - run: yarn lint
-    - run: yarn test
+    - run: npm ci
+    - run: npm run lint
+    - run: npm run build
+    - run: npm run test
       env:
         CI: true
